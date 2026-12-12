@@ -4,7 +4,7 @@ on:
   push:
 
 jobs:
-concurrency-job2:
+  concurrency-job2:
     runs-on: ubuntu-latest
     concurrency:
       group: test
@@ -25,9 +25,9 @@ concurrency-job2:
         run: echo ${{ needs.build-job.outputs.build-output}}
   build-job:
     outputs:
-      build-output:${{ steps.buildStep.outputs.buildOut}}
+      build-output: ${{ steps.buildStep.outputs.buildOut}}
       name: build job
-      runs-on:ubuntu-latest
+      runs-on: ubuntu-latest
     container:
       image: oven/bun:slim
     steps:
